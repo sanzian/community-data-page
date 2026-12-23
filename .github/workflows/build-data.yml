@@ -1,0 +1,72 @@
+name: Build community data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes (GitHub may delay scheduled runs by a few minutes)
+  workflow_dispatch: {}      # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: ["index.html", "scripts/**", ".github/workflows/build-data.yml"]
+
+permissions:
+  contents: write   # commit data/data.json
+  pages: write      # publish to GitHub Pages
+  id-token: write   # required by deploy-pages
+
+concurrency:
+  group: build-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the sheet and build data/data.json
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+          EXCLUDE_COLUMNS: ${{ vars.EXCLUDE_COLUMNS }}
+          APPROVAL_COLUMN: ${{ vars.APPROVAL_COLUMN }}
+        run: |
+          # unset repository variables arrive as empty strings: fall back to the script defaults
+          [ -z "$EXCLUDE_COLUMNS" ] && unset EXCLUDE_COLUMNS
+          [ -z "$APPROVAL_COLUMN" ] && unset APPROVAL_COLUMN
+          node scripts/build-data.mjs
+
+      - name: Commit data/data.json if it changed
+        run: |
+          if git diff --quiet -- data/data.json; then
+            echo "No data changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/data.json
+            git commit -m "Update community data"
+            git push
+          fi
+
+      - name: Prepare the site
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/data.json _site/data/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

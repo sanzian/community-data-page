@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Directory</title>
+<style>
+  /* Everything is scoped under #cdp so this block can also be pasted into a Squarespace Code Block. */
+  #cdp { --cdp-accent: #2f6f5e; --cdp-ink: #1d2523; --cdp-muted: #5d6b67; --cdp-line: #dfe5e3; --cdp-card: #ffffff; --cdp-bg: #f6f8f7;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--cdp-ink); background: var(--cdp-bg);
+         padding: 24px; border-radius: 12px; max-width: 1100px; margin: 0 auto; box-sizing: border-box; }
+  #cdp *, #cdp *::before, #cdp *::after { box-sizing: border-box; }
+  #cdp h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  #cdp .cdp-sub { color: var(--cdp-muted); margin: 0 0 18px; font-size: .95rem; }
+  #cdp .cdp-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  #cdp input, #cdp select { font: inherit; padding: 9px 12px; border: 1px solid var(--cdp-line); border-radius: 8px; background: #fff; color: inherit; }
+  #cdp input { flex: 1 1 240px; }
+  #cdp select { flex: 0 1 220px; }
+  #cdp .cdp-count { color: var(--cdp-muted); font-size: .9rem; margin: 0 0 12px; }
+  #cdp .cdp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  #cdp .cdp-card { background: var(--cdp-card); border: 1px solid var(--cdp-line); border-radius: 10px; padding: 16px; }
+  #cdp .cdp-card h2 { font-size: 1.1rem; margin: 0 0 6px; color: var(--cdp-accent); }
+  #cdp .cdp-tag { display: inline-block; font-size: .78rem; background: #e6f0ed; color: var(--cdp-accent); padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+  #cdp dl { margin: 0; }
+  #cdp dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--cdp-muted); margin-top: 8px; }
+  #cdp dd { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+  #cdp a { color: var(--cdp-accent); }
+  #cdp .cdp-msg { padding: 24px; text-align: center; color: var(--cdp-muted); }
+  #cdp .cdp-foot { margin-top: 18px; font-size: .8rem; color: var(--cdp-muted); }
+</style>
+</head>
+<body>
+
+<div id="cdp">
+  <h1 id="cdp-title">Community Directory</h1>
+  <p class="cdp-sub" id="cdp-sub">Submitted by our community.</p>
+  <div class="cdp-tools">
+    <input id="cdp-q" type="search" placeholder="Search..." aria-label="Search">
+    <select id="cdp-f" aria-label="Filter" hidden></select>
+  </div>
+  <p class="cdp-count" id="cdp-count"></p>
+  <div class="cdp-grid" id="cdp-grid"><div class="cdp-msg">Loading...</div></div>
+  <p class="cdp-foot" id="cdp-foot"></p>
+</div>
+
+<script>
+(function () {
+  // ===================== SETTINGS (edit these) =====================
+  var CONFIG = {
+    // Where the data lives. "data/data.json" works when this page is served from the same GitHub Pages site.
+    // For Squarespace use the full URL, e.g. "https://YOUR-USER.github.io/community-data-page/data/data.json"
+    dataUrl: 'data/data.json',
+    title: 'Community Directory',
+    subtitle: 'Submitted by our community.',
+    // Column (form question) shown as each card's heading, by its exact question text. Empty = first column.
+    titleField: 'Name',
+    // Column shown as a small tag + used for the filter dropdown. Empty = no filter.
+    filterField: 'Category',
+    // Columns to hide on the page (exact question text). They are still in data.json, so keep private data
+    // out of the published sheet tab instead (see README).
+    hideFields: []
+  };
+  // ================================================================
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // Escape first, then turn plain http(s) links and e-mail addresses into links.
+  var linkify = function (s) {
+    return esc(s)
+      .replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>'; })
+      .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, function (m) { return '<a href="mailto:' + m + '">' + m + '</a>'; });
+  };
+
+  $('cdp-title').textContent = CONFIG.title;
+  $('cdp-sub').textContent = CONFIG.subtitle;
+
+  var data = null, titleKey = null, filterKey = null, shown = [];
+
+  function byLabel(label) {
+    if (!label) return null;
+    var f = data.fields.filter(function (x) { return x.label.toLowerCase() === label.toLowerCase(); })[0];
+    return f ? f.key : null;
+  }
+
+  function render() {
+    var q = $('cdp-q').value.trim().toLowerCase();
+    var fv = $('cdp-f').value;
+    var rows = data.rows.filter(function (r) {
+      if (filterKey && fv && r[filterKey] !== fv) return false;
+      if (!q) return true;
+      return shown.some(function (f) { return String(r[f.key] || '').toLowerCase().indexOf(q) !== -1; });
+    });
+    $('cdp-count').textContent = rows.length + ' of ' + data.rows.length + ' entries';
+    if (!rows.length) { $('cdp-grid').innerHTML = '<div class="cdp-msg">Nothing matches your search.</div>'; return; }
+    $('cdp-grid').innerHTML = rows.map(function (r) {
+      var h = '<article class="cdp-card"><h2>' + esc(r[titleKey] || '(untitled)') + '</h2>';
+      if (filterKey && r[filterKey]) h += '<span class="cdp-tag">' + esc(r[filterKey]) + '</span>';
+      h += '<dl>';
+      shown.forEach(function (f) {
+        if (f.key === titleKey || f.key === filterKey || !r[f.key]) return;
+        h += '<dt>' + esc(f.label) + '</dt><dd>' + linkify(r[f.key]) + '</dd>';
+      });
+      return h + '</dl></article>';
+    }).join('');
+  }
+
+  fetch(CONFIG.dataUrl, { cache: 'no-cache' })
+    .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(function (d) {
+      data = d;
+      var hide = CONFIG.hideFields.map(function (s) { return s.toLowerCase(); });
+      shown = data.fields.filter(function (f) { return hide.indexOf(f.label.toLowerCase()) === -1; });
+      titleKey = byLabel(CONFIG.titleField) || (shown[0] && shown[0].key);
+      filterKey = byLabel(CONFIG.filterField);
+      if (filterKey) {
+        var vals = data.rows.map(function (r) { return r[filterKey]; }).filter(Boolean)
+          .filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+        var lbl = data.fields.filter(function (f) { return f.key === filterKey; })[0].label;
+        $('cdp-f').innerHTML = '<option value="">All: ' + esc(lbl) + '</option>' +
+          vals.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+        $('cdp-f').hidden = false;
+      }
+      if (data.updated) $('cdp-foot').textContent = 'Last updated ' + new Date(data.updated).toLocaleString();
+      $('cdp-q').addEventListener('input', render);
+      $('cdp-f').addEventListener('change', render);
+      render();
+    })
+    .catch(function (e) {
+      $('cdp-grid').innerHTML = '<div class="cdp-msg">Could not load the data (' + esc(e.message) + ').</div>';
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "updated": "2026-12-23T05:11:32.971Z",
+  "count": 3,
+  "fields": [
+    {
+      "key": "name",
+      "label": "Name"
+    },
+    {
+      "key": "category",
+      "label": "Category"
+    },
+    {
+      "key": "neighborhood",
+      "label": "Neighborhood"
+    },
+    {
+      "key": "description",
+      "label": "Description"
+    },
+    {
+      "key": "website",
+      "label": "Website"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Ana's Garden Swap",
+      "category": "Gardening",
+      "neighborhood": "Riverside",
+      "description": "Monthly seed and plant swap.\nBring a cutting, take a cutting.",
+      "website": "https://example.org/garden"
+    },
+    {
+      "name": "Ben Okafor",
+      "category": "Tutoring",
+      "neighborhood": "Hillcrest",
+      "description": "Free math help for middle schoolers, Tuesdays 4-6pm.",
+      "website": ""
+    },
+    {
+      "name": "Repair Café",
+      "category": "Repairs",
+      "neighborhood": "Old Town",
+      "description": "Bring broken things; volunteers \"fix\" them for free.",
+      "website": "https://example.org/repair"
+    }
+  ]
+}
