@@ -27,25 +27,28 @@ jobs:
         with:
           node-version: 22
 
-      - name: Download the sheet and build data/data.json
+      - name: Download the sheet and build data/*.json
+        # writes data/data.json (entries), data/categories.json and data/neighborhoods.json (unique values, A-Z)
         env:
           SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
           EXCLUDE_COLUMNS: ${{ vars.EXCLUDE_COLUMNS }}
           APPROVAL_COLUMN: ${{ vars.APPROVAL_COLUMN }}
+          GROUP_COLUMNS: ${{ vars.GROUP_COLUMNS }}
         run: |
           # unset repository variables arrive as empty strings: fall back to the script defaults
           [ -z "$EXCLUDE_COLUMNS" ] && unset EXCLUDE_COLUMNS
           [ -z "$APPROVAL_COLUMN" ] && unset APPROVAL_COLUMN
+          [ -z "$GROUP_COLUMNS" ] && unset GROUP_COLUMNS
           node scripts/build-data.mjs
 
-      - name: Commit data/data.json if it changed
+      - name: Commit data/ if it changed
         run: |
-          if git diff --quiet -- data/data.json; then
+          git add data/
+          if git diff --cached --quiet; then
             echo "No data changes."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/data.json
             git commit -m "Update community data"
             git push
           fi
@@ -54,7 +57,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html _site/
-          cp data/data.json _site/data/
+          cp data/*.json _site/data/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

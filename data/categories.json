@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-23T06:43:27.396Z",
+  "field": "Category",
+  "key": "category",
+  "count": 4,
+  "items": [
+    {
+      "name": "Books",
+      "slug": "books",
+      "count": 1
+    },
+    {
+      "name": "Gardening",
+      "slug": "gardening",
+      "count": 2
+    },
+    {
+      "name": "Repairs",
+      "slug": "repairs",
+      "count": 1
+    },
+    {
+      "name": "Tutoring",
+      "slug": "tutoring",
+      "count": 2
+    }
+  ]
+}

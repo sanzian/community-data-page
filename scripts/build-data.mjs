@@ -9,10 +9,14 @@
 //   APPROVAL_COLUMN   (optional) header of a moderation column; when that column exists, only rows
 //                     whose value is yes / true / approved / x are published. default: "Approved"
 //   OUT_FILE          (optional) default: data/data.json
+//   GROUP_COLUMNS     (optional) columns to make browse lists for, as "Header:file" pairs.
+//                     default: "Category:categories,Neighborhood:neighborhoods"
+//                     -> data/categories.json and data/neighborhoods.json (unique values, A-Z, with counts).
+//                     A listed column that isn't in the sheet is skipped with a warning.
 //   LOCAL_CSV         (optional) read a local CSV file instead of the URL (for testing)
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const URL_ = process.env.SHEET_CSV_URL;
 const LOCAL = process.env.LOCAL_CSV;
@@ -57,6 +61,33 @@ function keyOf(label, used) {
   return n;
 }
 
+const GROUPS = (process.env.GROUP_COLUMNS ?? 'Category:categories,Neighborhood:neighborhoods')
+  .split(',').map((s) => s.trim()).filter(Boolean)
+  .map((s) => { const [label, file] = s.split(':').map((x) => x.trim()); return { label, file: file || label.toLowerCase() }; });
+
+// "Old Town" -> "old-town" (used in page links like #neighborhood=old-town)
+function slugOf(name, used) {
+  let k = name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
+  let n = k, i = 2;
+  while (used.has(n)) n = `${k}-${i++}`;
+  used.add(n);
+  return n;
+}
+
+const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+
+// Write a JSON file only when its content (ignoring "updated") changed, so the workflow makes no empty commits.
+async function writeIfChanged(file, body) {
+  try {
+    const { updated, ...old } = JSON.parse(await readFile(file, 'utf8'));
+    if (JSON.stringify(old) === JSON.stringify(body)) { console.log(`No changes: ${file}`); return; }
+  } catch { /* no previous file */ }
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify({ updated: new Date().toISOString(), ...body }, null, 2) + '\n');
+  console.log(`Wrote ${file}`);
+}
+
 const isApproved = (v) => /^(y|yes|true|approved|x|1)$/i.test(String(v).trim());
 
 async function main() {
@@ -90,26 +121,23 @@ async function main() {
     if (Object.values(o).some((v) => v !== '')) rows.push(o);
   }
 
-  // Keep the old file (and its "updated" time) when nothing changed, so the workflow makes no empty commits.
-  try {
-    const old = JSON.parse(await readFile(OUT, 'utf8'));
-    if (JSON.stringify(old.rows) === JSON.stringify(rows) &&
-        JSON.stringify(old.fields) === JSON.stringify(fields.map(({ key, label }) => ({ key, label })))) {
-      console.log(`No changes (${rows.length} rows); ${OUT} left as is`);
-      return;
-    }
-  } catch { /* no previous file */ }
-
-  const out = {
-    updated: new Date().toISOString(),
-    count: rows.length,
-    fields: fields.map(({ key, label }) => ({ key, label })),
-    rows,
-  };
-  await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
-  console.log(`Wrote ${OUT}: ${rows.length} rows, ${fields.length} fields` +
+  const outFields = fields.map(({ key, label }) => ({ key, label }));
+  await writeIfChanged(OUT, { count: rows.length, fields: outFields, rows });
+  console.log(`  ${rows.length} rows, ${fields.length} fields` +
     (approvalIdx >= 0 ? ` (only rows marked in "${headers[approvalIdx]}")` : ''));
+
+  // Browse lists: unique values of each group column, sorted A-Z, with how many entries have each.
+  for (const g of GROUPS) {
+    const f = fields.find((x) => x.label.toLowerCase() === g.label.toLowerCase());
+    if (!f) { console.warn(`  warning: no "${g.label}" column, ${g.file}.json not written`); continue; }
+    const counts = new Map();
+    for (const r of rows) if (r[f.key]) counts.set(r[f.key], (counts.get(r[f.key]) || 0) + 1);
+    const used = new Set();
+    const items = [...counts.keys()].sort(collator.compare)
+      .map((name) => ({ name, slug: slugOf(name, used), count: counts.get(name) }));
+    await writeIfChanged(join(dirname(OUT), `${g.file}.json`), { field: f.label, key: f.key, count: items.length, items });
+    console.log(`  ${g.file}: ${items.map((i) => i.name).join(', ') || '(none)'}`);
+  }
 }
 
 main().catch((e) => { console.error('build-data failed:', e.message); process.exit(1); });
