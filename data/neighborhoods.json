@@ -1,23 +1,13 @@
 {
-  "updated": "2026-12-23T06:43:27.477Z",
+  "updated": "2026-12-23T07:05:04.663Z",
   "field": "Neighborhood",
   "key": "neighborhood",
-  "count": 3,
+  "count": 1,
   "items": [
     {
-      "name": "Hillcrest",
-      "slug": "hillcrest",
-      "count": 2
-    },
-    {
-      "name": "Old Town",
-      "slug": "old-town",
-      "count": 2
-    },
-    {
-      "name": "Riverside",
-      "slug": "riverside",
-      "count": 2
+      "name": "Test Neighborhood",
+      "slug": "test-neighborhood",
+      "count": 1
     }
   ]
 }
