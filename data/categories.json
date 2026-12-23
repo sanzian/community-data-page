@@ -1,13 +1,48 @@
 {
-  "updated": "2026-12-23T07:05:04.660Z",
+  "updated": "2026-12-23T07:19:04.199Z",
   "field": "Category",
   "key": "category",
-  "count": 1,
+  "count": 8,
   "items": [
+    {
+      "name": "Arts",
+      "slug": "arts",
+      "count": 12
+    },
+    {
+      "name": "Books",
+      "slug": "books",
+      "count": 14
+    },
+    {
+      "name": "Food",
+      "slug": "food",
+      "count": 13
+    },
     {
       "name": "Gardening",
       "slug": "gardening",
-      "count": 1
+      "count": 10
+    },
+    {
+      "name": "Repairs",
+      "slug": "repairs",
+      "count": 7
+    },
+    {
+      "name": "Sports",
+      "slug": "sports",
+      "count": 10
+    },
+    {
+      "name": "Tech",
+      "slug": "tech",
+      "count": 13
+    },
+    {
+      "name": "Tutoring",
+      "slug": "tutoring",
+      "count": 12
     }
   ]
 }

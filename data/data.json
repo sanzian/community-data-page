@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-23T06:30:22.280Z",
-  "count": 1,
+  "updated": "2026-12-23T07:19:04.135Z",
+  "count": 91,
   "fields": [
     {
       "key": "name",
@@ -30,6 +30,636 @@
       "neighborhood": "Test Neighborhood",
       "description": "Test store in test neighborhood",
       "website": "https://teststore.com"
+    },
+    {
+      "name": "Lakeview Sewing Circle",
+      "category": "Repairs",
+      "neighborhood": "Lakeview",
+      "description": "Mending and alterations help; machines available",
+      "website": ""
+    },
+    {
+      "name": "Lakeview Coding Club",
+      "category": "Tech",
+      "neighborhood": "Lakeview",
+      "description": "Beginner-friendly coding nights; bring a laptop",
+      "website": "https://example.org/lakeview-coding-club"
+    },
+    {
+      "name": "Cedar Park Maker Space",
+      "category": "Tech",
+      "neighborhood": "Cedar Park",
+      "description": "3D printers and electronics benches open to members",
+      "website": "https://example.org/cedar-park-maker-space"
+    },
+    {
+      "name": "Old Town Food Pantry",
+      "category": "Food",
+      "neighborhood": "Old Town",
+      "description": "Groceries for families every Tuesday and Thursday",
+      "website": ""
+    },
+    {
+      "name": "Old Town Book Circle",
+      "category": "Books",
+      "neighborhood": "Old Town",
+      "description": "One book a month; we meet at the library",
+      "website": "https://example.org/old-town-book-circle"
+    },
+    {
+      "name": "Riverside Community Garden",
+      "category": "Gardening",
+      "neighborhood": "Riverside",
+      "description": "Shared raised beds with tools and water provided",
+      "website": "https://example.org/riverside-community-garden"
+    },
+    {
+      "name": "Cedar Park Bread Bakers",
+      "category": "Food",
+      "neighborhood": "Cedar Park",
+      "description": "Sourdough starter sharing and baking lessons",
+      "website": ""
+    },
+    {
+      "name": "Cedar Park ESL Conversation Hour",
+      "category": "Tutoring",
+      "neighborhood": "Cedar Park",
+      "description": "Practice English in a relaxed friendly group",
+      "website": "https://example.org/cedar-park-esl-conversation-hour"
+    },
+    {
+      "name": "Cedar Park Soup Night",
+      "category": "Food",
+      "neighborhood": "Cedar Park",
+      "description": "Weekly free soup supper; everyone welcome",
+      "website": "https://example.org/cedar-park-soup-night"
+    },
+    {
+      "name": "Hillcrest Soup Night",
+      "category": "Food",
+      "neighborhood": "Hillcrest",
+      "description": "Weekly free soup supper; everyone welcome",
+      "website": "https://example.org/hillcrest-soup-night"
+    },
+    {
+      "name": "Lakeview Mural Project",
+      "category": "Arts",
+      "neighborhood": "Lakeview",
+      "description": "Neighbors painting murals on local walls",
+      "website": "https://example.org/lakeview-mural-project"
+    },
+    {
+      "name": "Lakeview Repair Café",
+      "category": "Repairs",
+      "neighborhood": "Lakeview",
+      "description": "Bring broken items and volunteers help fix them",
+      "website": ""
+    },
+    {
+      "name": "Westgate Bike Kitchen",
+      "category": "Repairs",
+      "neighborhood": "Westgate",
+      "description": "Learn to fix your own bike with shared tools",
+      "website": "https://example.org/westgate-bike-kitchen"
+    },
+    {
+      "name": "Eastside SAT Prep Group",
+      "category": "Tutoring",
+      "neighborhood": "Eastside",
+      "description": "Free practice tests and study sessions",
+      "website": "https://example.org/eastside-sat-prep-group"
+    },
+    {
+      "name": "Old Town Repair Café",
+      "category": "Repairs",
+      "neighborhood": "Old Town",
+      "description": "Bring broken items and volunteers help fix them",
+      "website": ""
+    },
+    {
+      "name": "Lakeview Pottery Studio",
+      "category": "Arts",
+      "neighborhood": "Lakeview",
+      "description": "Shared wheels and kiln; beginner classes",
+      "website": "https://example.org/lakeview-pottery-studio"
+    },
+    {
+      "name": "Old Town Compost Club",
+      "category": "Gardening",
+      "neighborhood": "Old Town",
+      "description": "Drop off food scraps and take home finished compost",
+      "website": "https://example.org/old-town-compost-club"
+    },
+    {
+      "name": "Old Town Robotics Team",
+      "category": "Tech",
+      "neighborhood": "Old Town",
+      "description": "Youth robotics team that competes regionally",
+      "website": ""
+    },
+    {
+      "name": "Riverside Mystery Readers",
+      "category": "Books",
+      "neighborhood": "Riverside",
+      "description": "Crime and mystery book club; new members welcome",
+      "website": "https://example.org/riverside-mystery-readers"
+    },
+    {
+      "name": "Riverside Little Free Library",
+      "category": "Books",
+      "neighborhood": "Riverside",
+      "description": "Take a book or leave a book on the corner",
+      "website": ""
+    },
+    {
+      "name": "Maple Heights SAT Prep Group",
+      "category": "Tutoring",
+      "neighborhood": "Maple Heights",
+      "description": "Free practice tests and study sessions",
+      "website": "https://example.org/maple-heights-sat-prep-group"
+    },
+    {
+      "name": "Eastside Community Fridge",
+      "category": "Food",
+      "neighborhood": "Eastside",
+      "description": "Free fridge stocked by neighbors; take what you need",
+      "website": "https://example.org/eastside-community-fridge"
+    },
+    {
+      "name": "Old Town Bike Kitchen",
+      "category": "Repairs",
+      "neighborhood": "Old Town",
+      "description": "Learn to fix your own bike with shared tools",
+      "website": ""
+    },
+    {
+      "name": "Hillcrest Mural Project",
+      "category": "Arts",
+      "neighborhood": "Hillcrest",
+      "description": "Neighbors painting murals on local walls",
+      "website": "https://example.org/hillcrest-mural-project"
+    },
+    {
+      "name": "Cedar Park Running Club",
+      "category": "Sports",
+      "neighborhood": "Cedar Park",
+      "description": "Easy-pace group runs Wednesday evenings",
+      "website": "https://example.org/cedar-park-running-club"
+    },
+    {
+      "name": "Old Town Pickup Soccer",
+      "category": "Sports",
+      "neighborhood": "Old Town",
+      "description": "Casual soccer on Sunday mornings; all levels",
+      "website": ""
+    },
+    {
+      "name": "Maple Heights Compost Club",
+      "category": "Gardening",
+      "neighborhood": "Maple Heights",
+      "description": "Drop off food scraps and take home finished compost",
+      "website": "https://example.org/maple-heights-compost-club"
+    },
+    {
+      "name": "Hillcrest Mystery Readers",
+      "category": "Books",
+      "neighborhood": "Hillcrest",
+      "description": "Crime and mystery book club; new members welcome",
+      "website": ""
+    },
+    {
+      "name": "Westgate Homework Help",
+      "category": "Tutoring",
+      "neighborhood": "Westgate",
+      "description": "Free after-school homework help for grades 1-8",
+      "website": "https://example.org/westgate-homework-help"
+    },
+    {
+      "name": "Eastside Pollinator Patch",
+      "category": "Gardening",
+      "neighborhood": "Eastside",
+      "description": "Native plants for bees and butterflies; volunteers welcome",
+      "website": "https://example.org/eastside-pollinator-patch"
+    },
+    {
+      "name": "Hillcrest Youth Basketball",
+      "category": "Sports",
+      "neighborhood": "Hillcrest",
+      "description": "Free coaching for ages 8-14",
+      "website": ""
+    },
+    {
+      "name": "Westgate Mural Project",
+      "category": "Arts",
+      "neighborhood": "Westgate",
+      "description": "Neighbors painting murals on local walls",
+      "website": "https://example.org/westgate-mural-project"
+    },
+    {
+      "name": "Riverside ESL Conversation Hour",
+      "category": "Tutoring",
+      "neighborhood": "Riverside",
+      "description": "Practice English in a relaxed friendly group",
+      "website": "https://example.org/riverside-esl-conversation-hour"
+    },
+    {
+      "name": "Westgate Coding Club",
+      "category": "Tech",
+      "neighborhood": "Westgate",
+      "description": "Beginner-friendly coding nights; bring a laptop",
+      "website": ""
+    },
+    {
+      "name": "Eastside Community Choir",
+      "category": "Arts",
+      "neighborhood": "Eastside",
+      "description": "No auditions; rehearsals on Monday nights",
+      "website": "https://example.org/eastside-community-choir"
+    },
+    {
+      "name": "Hillcrest Book Circle",
+      "category": "Books",
+      "neighborhood": "Hillcrest",
+      "description": "One book a month; we meet at the library",
+      "website": "https://example.org/hillcrest-book-circle"
+    },
+    {
+      "name": "Lakeview Robotics Team",
+      "category": "Tech",
+      "neighborhood": "Lakeview",
+      "description": "Youth robotics team that competes regionally",
+      "website": "https://example.org/lakeview-robotics-team"
+    },
+    {
+      "name": "Hillcrest SAT Prep Group",
+      "category": "Tutoring",
+      "neighborhood": "Hillcrest",
+      "description": "Free practice tests and study sessions",
+      "website": "https://example.org/hillcrest-sat-prep-group"
+    },
+    {
+      "name": "Cedar Park Fix-It Fridays",
+      "category": "Repairs",
+      "neighborhood": "Cedar Park",
+      "description": "Small appliance and lamp repair every Friday",
+      "website": ""
+    },
+    {
+      "name": "Cedar Park Robotics Team",
+      "category": "Tech",
+      "neighborhood": "Cedar Park",
+      "description": "Youth robotics team that competes regionally",
+      "website": "https://example.org/cedar-park-robotics-team"
+    },
+    {
+      "name": "Eastside Book Circle",
+      "category": "Books",
+      "neighborhood": "Eastside",
+      "description": "One book a month; we meet at the library",
+      "website": "https://example.org/eastside-book-circle"
+    },
+    {
+      "name": "Cedar Park Mystery Readers",
+      "category": "Books",
+      "neighborhood": "Cedar Park",
+      "description": "Crime and mystery book club; new members welcome",
+      "website": ""
+    },
+    {
+      "name": "Hillcrest Repair Café",
+      "category": "Repairs",
+      "neighborhood": "Hillcrest",
+      "description": "Bring broken items and volunteers help fix them",
+      "website": "https://example.org/hillcrest-repair-cafe"
+    },
+    {
+      "name": "Lakeview Math Circle",
+      "category": "Tutoring",
+      "neighborhood": "Lakeview",
+      "description": "Puzzle-based math club for curious teens",
+      "website": "https://example.org/lakeview-math-circle"
+    },
+    {
+      "name": "Eastside Maker Space",
+      "category": "Tech",
+      "neighborhood": "Eastside",
+      "description": "3D printers and electronics benches open to members",
+      "website": ""
+    },
+    {
+      "name": "Cedar Park Sketch Club",
+      "category": "Arts",
+      "neighborhood": "Cedar Park",
+      "description": "Draw together outdoors; supplies shared",
+      "website": "https://example.org/cedar-park-sketch-club"
+    },
+    {
+      "name": "Hillcrest Math Circle",
+      "category": "Tutoring",
+      "neighborhood": "Hillcrest",
+      "description": "Puzzle-based math club for curious teens",
+      "website": ""
+    },
+    {
+      "name": "Westgate Community Garden",
+      "category": "Gardening",
+      "neighborhood": "Westgate",
+      "description": "Shared raised beds with tools and water provided",
+      "website": "https://example.org/westgate-community-garden"
+    },
+    {
+      "name": "Hillcrest Community Choir",
+      "category": "Arts",
+      "neighborhood": "Hillcrest",
+      "description": "No auditions; rehearsals on Monday nights",
+      "website": "https://example.org/hillcrest-community-choir"
+    },
+    {
+      "name": "Riverside Tree Planting Crew",
+      "category": "Gardening",
+      "neighborhood": "Riverside",
+      "description": "We plant and care for street trees twice a year",
+      "website": ""
+    },
+    {
+      "name": "Riverside Maker Space",
+      "category": "Tech",
+      "neighborhood": "Riverside",
+      "description": "3D printers and electronics benches open to members",
+      "website": "https://example.org/riverside-maker-space"
+    },
+    {
+      "name": "Westgate Running Club",
+      "category": "Sports",
+      "neighborhood": "Westgate",
+      "description": "Easy-pace group runs Wednesday evenings",
+      "website": "https://example.org/westgate-running-club"
+    },
+    {
+      "name": "Eastside Tech Help Desk",
+      "category": "Tech",
+      "neighborhood": "Eastside",
+      "description": "Help with phones / email / video calls for seniors",
+      "website": ""
+    },
+    {
+      "name": "Cedar Park Theater Group",
+      "category": "Arts",
+      "neighborhood": "Cedar Park",
+      "description": "Amateur plays twice a year; actors and crew needed",
+      "website": "https://example.org/cedar-park-theater-group"
+    },
+    {
+      "name": "Riverside Food Pantry",
+      "category": "Food",
+      "neighborhood": "Riverside",
+      "description": "Groceries for families every Tuesday and Thursday",
+      "website": ""
+    },
+    {
+      "name": "Eastside Pottery Studio",
+      "category": "Arts",
+      "neighborhood": "Eastside",
+      "description": "Shared wheels and kiln; beginner classes",
+      "website": "https://example.org/eastside-pottery-studio"
+    },
+    {
+      "name": "Maple Heights Food Pantry",
+      "category": "Food",
+      "neighborhood": "Maple Heights",
+      "description": "Groceries for families every Tuesday and Thursday",
+      "website": "https://example.org/maple-heights-food-pantry"
+    },
+    {
+      "name": "Westgate Tree Planting Crew",
+      "category": "Gardening",
+      "neighborhood": "Westgate",
+      "description": "We plant and care for street trees twice a year",
+      "website": ""
+    },
+    {
+      "name": "Lakeview Little Free Library",
+      "category": "Books",
+      "neighborhood": "Lakeview",
+      "description": "Take a book or leave a book on the corner",
+      "website": "https://example.org/lakeview-little-free-library"
+    },
+    {
+      "name": "Old Town Web Design Meetup",
+      "category": "Tech",
+      "neighborhood": "Old Town",
+      "description": "Monthly show-and-tell for small website builders",
+      "website": "https://example.org/old-town-web-design-meetup"
+    },
+    {
+      "name": "Eastside ESL Conversation Hour",
+      "category": "Tutoring",
+      "neighborhood": "Eastside",
+      "description": "Practice English in a relaxed friendly group",
+      "website": ""
+    },
+    {
+      "name": "Maple Heights Tree Planting Crew",
+      "category": "Gardening",
+      "neighborhood": "Maple Heights",
+      "description": "We plant and care for street trees twice a year",
+      "website": "https://example.org/maple-heights-tree-planting-crew"
+    },
+    {
+      "name": "Riverside Bread Bakers",
+      "category": "Food",
+      "neighborhood": "Riverside",
+      "description": "Sourdough starter sharing and baking lessons",
+      "website": "https://example.org/riverside-bread-bakers"
+    },
+    {
+      "name": "Hillcrest Little Free Library",
+      "category": "Books",
+      "neighborhood": "Hillcrest",
+      "description": "Take a book or leave a book on the corner",
+      "website": "https://example.org/hillcrest-little-free-library"
+    },
+    {
+      "name": "Hillcrest ESL Conversation Hour",
+      "category": "Tutoring",
+      "neighborhood": "Hillcrest",
+      "description": "Practice English in a relaxed friendly group",
+      "website": "https://example.org/hillcrest-esl-conversation-hour"
+    },
+    {
+      "name": "Riverside Book Circle",
+      "category": "Books",
+      "neighborhood": "Riverside",
+      "description": "One book a month; we meet at the library",
+      "website": ""
+    },
+    {
+      "name": "Maple Heights Youth Basketball",
+      "category": "Sports",
+      "neighborhood": "Maple Heights",
+      "description": "Free coaching for ages 8-14",
+      "website": "https://example.org/maple-heights-youth-basketball"
+    },
+    {
+      "name": "Old Town Soup Night",
+      "category": "Food",
+      "neighborhood": "Old Town",
+      "description": "Weekly free soup supper; everyone welcome",
+      "website": "https://example.org/old-town-soup-night"
+    },
+    {
+      "name": "Hillcrest Community Garden",
+      "category": "Gardening",
+      "neighborhood": "Hillcrest",
+      "description": "Shared raised beds with tools and water provided",
+      "website": ""
+    },
+    {
+      "name": "Hillcrest Kids Story Time",
+      "category": "Books",
+      "neighborhood": "Hillcrest",
+      "description": "Stories and songs for ages 2-6 on Saturdays",
+      "website": "https://example.org/hillcrest-kids-story-time"
+    },
+    {
+      "name": "Lakeview SAT Prep Group",
+      "category": "Tutoring",
+      "neighborhood": "Lakeview",
+      "description": "Free practice tests and study sessions",
+      "website": "https://example.org/lakeview-sat-prep-group"
+    },
+    {
+      "name": "Hillcrest Chess in the Park",
+      "category": "Sports",
+      "neighborhood": "Hillcrest",
+      "description": "Free chess boards and games every weekend",
+      "website": ""
+    },
+    {
+      "name": "Riverside Running Club",
+      "category": "Sports",
+      "neighborhood": "Riverside",
+      "description": "Easy-pace group runs Wednesday evenings",
+      "website": "https://example.org/riverside-running-club"
+    },
+    {
+      "name": "Eastside Reading Buddies",
+      "category": "Tutoring",
+      "neighborhood": "Eastside",
+      "description": "Volunteers read one-on-one with young kids",
+      "website": ""
+    },
+    {
+      "name": "Riverside Community Fridge",
+      "category": "Food",
+      "neighborhood": "Riverside",
+      "description": "Free fridge stocked by neighbors; take what you need",
+      "website": "https://example.org/riverside-community-fridge"
+    },
+    {
+      "name": "Hillcrest Coding Club",
+      "category": "Tech",
+      "neighborhood": "Hillcrest",
+      "description": "Beginner-friendly coding nights; bring a laptop",
+      "website": "https://example.org/hillcrest-coding-club"
+    },
+    {
+      "name": "Old Town Walking Group",
+      "category": "Sports",
+      "neighborhood": "Old Town",
+      "description": "Morning walks around the neighborhood; dogs welcome",
+      "website": ""
+    },
+    {
+      "name": "Eastside Poetry Night",
+      "category": "Books",
+      "neighborhood": "Eastside",
+      "description": "Open mic for poems and short prose",
+      "website": "https://example.org/eastside-poetry-night"
+    },
+    {
+      "name": "Eastside Pickup Soccer",
+      "category": "Sports",
+      "neighborhood": "Eastside",
+      "description": "Casual soccer on Sunday mornings; all levels",
+      "website": "https://example.org/eastside-pickup-soccer"
+    },
+    {
+      "name": "Westgate Bread Bakers",
+      "category": "Food",
+      "neighborhood": "Westgate",
+      "description": "Sourdough starter sharing and baking lessons",
+      "website": ""
+    },
+    {
+      "name": "Riverside Pottery Studio",
+      "category": "Arts",
+      "neighborhood": "Riverside",
+      "description": "Shared wheels and kiln; beginner classes",
+      "website": "https://example.org/riverside-pottery-studio"
+    },
+    {
+      "name": "Lakeview Community Fridge",
+      "category": "Food",
+      "neighborhood": "Lakeview",
+      "description": "Free fridge stocked by neighbors; take what you need",
+      "website": ""
+    },
+    {
+      "name": "Cedar Park Book Circle",
+      "category": "Books",
+      "neighborhood": "Cedar Park",
+      "description": "One book a month; we meet at the library",
+      "website": "https://example.org/cedar-park-book-circle"
+    },
+    {
+      "name": "Maple Heights Coding Club",
+      "category": "Tech",
+      "neighborhood": "Maple Heights",
+      "description": "Beginner-friendly coding nights; bring a laptop",
+      "website": "https://example.org/maple-heights-coding-club"
+    },
+    {
+      "name": "Westgate Kids Story Time",
+      "category": "Books",
+      "neighborhood": "Westgate",
+      "description": "Stories and songs for ages 2-6 on Saturdays",
+      "website": ""
+    },
+    {
+      "name": "Riverside Youth Basketball",
+      "category": "Sports",
+      "neighborhood": "Riverside",
+      "description": "Free coaching for ages 8-14",
+      "website": "https://example.org/riverside-youth-basketball"
+    },
+    {
+      "name": "Westgate Pottery Studio",
+      "category": "Arts",
+      "neighborhood": "Westgate",
+      "description": "Shared wheels and kiln; beginner classes",
+      "website": "https://example.org/westgate-pottery-studio"
+    },
+    {
+      "name": "Westgate Robotics Team",
+      "category": "Tech",
+      "neighborhood": "Westgate",
+      "description": "Youth robotics team that competes regionally",
+      "website": ""
+    },
+    {
+      "name": "Old Town Theater Group",
+      "category": "Arts",
+      "neighborhood": "Old Town",
+      "description": "Amateur plays twice a year; actors and crew needed",
+      "website": "https://example.org/old-town-theater-group"
+    },
+    {
+      "name": "Maple Heights Community Fridge",
+      "category": "Food",
+      "neighborhood": "Maple Heights",
+      "description": "Free fridge stocked by neighbors; take what you need",
+      "website": "https://example.org/maple-heights-community-fridge"
     }
   ]
 }
